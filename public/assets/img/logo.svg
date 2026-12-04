@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" fill="none" role="img" aria-label="Cropodile logo">
+  <g transform="translate(2, 2)">
+    <rect x="3" y="3" width="34" height="34" rx="9" fill="#0E6B4E"/>
+    <path d="M9 14V9H14M26 9H31V14M31 26V31H26M14 31H9V26" stroke="#A3E635" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12.5 23.5C12.5 18.8 16 15.5 20.5 15.5C24.4 15.5 27.5 17.6 28.5 21H20.5L26.8 24.4C25.4 26.8 23.1 28 20.2 28C15.9 28 12.5 26.2 12.5 23.5Z" fill="#ECFDF5"/>
+    <circle cx="17.8" cy="19.2" r="1.6" fill="#0A3D2C"/>
+    <path d="M23.5 21L24.5 22.4L25.5 21" stroke="#0E6B4E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="50" y="29" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="#0F241B">Crop<tspan fill="#0E6B4E">odile</tspan></text>
+</svg>

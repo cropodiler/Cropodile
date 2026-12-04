@@ -1,0 +1,16 @@
+{
+  "name": "Cropodile",
+  "short_name": "Cropodile",
+  "description": "Free, privacy-first in-browser image tools for cropping, compressing to KB, stripping EXIF metadata, and generating favicons.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6FAF7",
+  "theme_color": "#0E6B4E",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

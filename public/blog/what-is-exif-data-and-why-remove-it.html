@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is EXIF Data and Why You Should Remove It — Cropodile</title>
+  <meta name="description" content="Learn what hidden GPS coordinates, timestamps, and camera metadata live inside your photos, which platforms keep EXIF intact, and how to strip it privately.">
+  <link rel="canonical" href="https://cropodile.com/blog/what-is-exif-data-and-why-remove-it.html">
+  <meta name="theme-color" content="#0E6B4E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/blog/what-is-exif-data-and-why-remove-it.html">
+  <meta property="og:title" content="What Is EXIF Data and Why You Should Remove It">
+  <meta property="og:description" content="Understand how hidden smartphone GPS coordinates leak your home address and how to scrub EXIF tags locally in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is EXIF Data and Why You Should Remove It">
+  <meta name="twitter:description" content="A practical privacy guide to photo EXIF metadata and GPS scrubbing.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <!-- Google AdSense Script Spot -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "What Is EXIF Data and Why You Should Remove It",
+        "datePublished": "2026-05-19",
+        "dateModified": "2026-05-19",
+        "author": { "@type": "Person", "name": "Pawan Pratap Singh" },
+        "publisher": { "@type": "Organization", "name": "Cropodile", "logo": { "@type": "ImageObject", "url": "https://cropodile.com/assets/img/logo.svg" } },
+        "mainEntityOfPage": "https://cropodile.com/blog/what-is-exif-data-and-why-remove-it.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cropodile.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://cropodile.com/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "What Is EXIF Data?", "item": "https://cropodile.com/blog/what-is-exif-data-and-why-remove-it.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav"><a href="/">Cropodile</a><a href="/tools/">Tools</a><a href="/sizes/">Sizes</a><a href="/blog/">Blog</a></nav></noscript>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li aria-current="page">What Is EXIF Data?</li>
+        </ol>
+      </nav>
+
+      <div class="article-layout section" style="padding-top:1.25rem;">
+        <article class="prose">
+          <div class="meta-line">
+            <span>Digital Privacy</span>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-05-19">Published May 19, 2026</time>
+            <span aria-hidden="true">·</span>
+            <span>6 min read</span>
+          </div>
+          <h1>What Is EXIF Data and Why You Should Remove It Before Sharing</h1>
+          <p class="page-hero__intro" style="margin-bottom:1.5rem;">Every photograph snapped on a modern smartphone carries an invisible diary inside its file header—including exact GPS coordinates accurate to a driveway or classroom. Here is how EXIF metadata works, when it creates real privacy risks, and how to wipe it cleanly.</p>
+
+          <nav class="toc-box" aria-label="Table of contents">
+            <h2 class="toc-box__title">In This Guide</h2>
+            <ol>
+              <li><a href="#what-exif-contains">What Exactly Lives Inside an EXIF Header?</a></li>
+              <li><a href="#real-world-risks">Real-World Situations Where EXIF Leaks Hurt Privacy</a></li>
+              <li><a href="#platforms-table">Which Apps Strip EXIF vs. Which Keep It Intact</a></li>
+              <li><a href="#why-local-stripping">Why Local Browser Stripping Beats Cloud Scrubbers</a></li>
+              <li><a href="#how-to-check">How to Inspect and Remove EXIF in 10 Seconds</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="what-exif-contains">1. What Exactly Lives Inside an EXIF Header?</h2>
+          <p><strong>EXIF</strong> stands for <em>Exchangeable Image File Format</em>, a specification introduced in the 1990s so digital cameras could automatically record technical settings alongside each photo. Inside a JPEG file, EXIF sits near the very start of the binary stream inside an APP1 segment, organized into structured directories (IFD0, ExifIFD, and GPSIFD). Typical fields recorded automatically on iOS and Android devices include:</p>
+          <ul>
+            <li><strong>Exact GPS Latitude, Longitude &amp; Altitude:</strong> Coordinates pinned to within 3–10 meters of where you stood when pressing the shutter—often precise enough to identify a specific house, apartment block, or school entrance on a satellite map.</li>
+            <li><strong>Exact Date &amp; Timestamp:</strong> Year, month, day, hour, minute, and second (plus time zone offset), which reveals daily routines such as when your house is empty.</li>
+            <li><strong>Device Make, Model &amp; Lens:</strong> Exact phone hardware (for example "Apple iPhone 16 Pro" or "Google Pixel 9") and software version.</li>
+            <li><strong>Camera Exposure &amp; Orientation:</strong> Shutter speed, f-number aperture, ISO sensitivity, focal length, flash status, and an orientation code (1 through 8) telling viewers how to rotate portrait photos upright.</li>
+            <li><strong>Embedded Thumbnail Preview:</strong> Some cameras store a tiny uncropped preview JPEG inside the EXIF block—meaning even if an older editor cropped out sensitive background objects, the old thumbnail could still linger unless metadata is stripped.</li>
+          </ul>
+
+          <h2 id="real-world-risks">2. Real-World Situations Where EXIF Leaks Hurt Privacy</h2>
+          <p>EXIF metadata is genuinely helpful inside your private personal photo library—it powers map search in Apple Photos and Google Photos so you can look up "beach photos from July 2024." The danger begins the moment an uncleaned original leaves your personal archive:</p>
+          <ul>
+            <li><strong>Selling items on classifieds &amp; local marketplaces:</strong> Photographing an expensive watch, bicycle, or camera on your kitchen counter embeds your home coordinates directly into the listing photo if the marketplace doesn't scrub headers.</li>
+            <li><strong>Sharing family or school snapshots on community portals:</strong> Posting photos of children on club websites, PTA newsletters, or public forums can unintentionally publish home and school coordinates together with routine timestamps.</li>
+            <li><strong>Anonymous journalism, whistleblowing, and freelance portfolios:</strong> Posting original camera files under a pseudonym can link separate photos to the exact same camera model, software version, and physical neighborhood.</li>
+            <li><strong>Emailing attachments and shared cloud folders:</strong> Sending a JPEG as an email attachment or uploading it to a public Google Drive or Dropbox folder preserves 100% of original EXIF and GPS tags untouched.</li>
+          </ul>
+
+          <div class="ad-slot ad-slot--incontent" aria-hidden="true"><!-- Google AdSense In-Content Slot --></div>
+
+          <h2 id="platforms-table">3. Which Platforms Strip EXIF vs. Which Keep It Intact</h2>
+          <p>Never assume an app automatically protects your coordinates. Policies change frequently, and "send as original/document" options deliberately bypass scrubbing:</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Channel / Service</th><th>Typical EXIF Behavior</th><th>Privacy Takeaway</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Instagram, Facebook, X</td><td>Usually re-encode &amp; strip public EXIF</td><td>Platform still sees original metadata during upload</td></tr>
+                <tr><td>WhatsApp / Telegram (Photo)</td><td>Usually strips EXIF on compressed send</td><td><strong>Keeps EXIF</strong> when sent as "Document / Uncompressed"</td></tr>
+                <tr><td>Email Attachments</td><td>Preserves 100% of EXIF &amp; GPS</td><td>Always scrub before emailing strangers</td></tr>
+                <tr><td>WordPress / Self-Hosted Blogs</td><td>Preserves EXIF by default unless configured</td><td>Scrub photos before uploading to Media Library</td></tr>
+                <tr><td>Forums &amp; Classifieds</td><td>Inconsistent; many preserve full EXIF</td><td>Always scrub locally first</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="why-local-stripping">4. Why Local Browser Stripping Beats Cloud Scrubbers</h2>
+          <p>Think about the irony of uploading a sensitive photo containing your home GPS coordinates to an unknown server-side "free EXIF remover" website: in order to delete your location, you just handed that exact location—plus your IP address and original photo—to a third-party server you do not control. Client-side stripping completely solves that paradox.</p>
+          <p>Inside <a href="/tools/exif-remover.html">Cropodile's EXIF Metadata Remover</a>, a lightweight vanilla JavaScript parser inspects the binary APP1 header directly in your browser's RAM, displays every tag found, and draws the image upright onto a fresh HTML5 Canvas before encoding a brand-new Blob. Because the Canvas API only exports raw pixels, every EXIF directory, GPS coordinate, embedded preview thumbnail, and camera comment vanishes completely—and our built-in verifier immediately scans the output bytes to confirm zero tags remain.</p>
+
+          <h2 id="how-to-check">5. How to Inspect and Remove EXIF in 10 Seconds</h2>
+          <ol>
+            <li>Open <a href="/tools/exif-remover.html">Cropodile EXIF Metadata Remover</a> on your phone or computer.</li>
+            <li>Drop one photo or select an entire folder of images in bulk.</li>
+            <li>Review the detected metadata table—any embedded GPS coordinates are flagged immediately so you know what was exposed.</li>
+            <li>Click <strong>Strip All EXIF &amp; GPS Data</strong> and save your verified clean image (or download all clean files in one ZIP archive).</li>
+          </ol>
+          <p>As a long-term habit, also check your smartphone's Privacy &rarr; Location Services settings and consider restricting Camera location access whenever you don't need geotagged maps, or turning off "Location" inside your phone's share sheet before sending images externally.</p>
+
+          <div class="author-box">
+            <div class="author-box__avatar" aria-hidden="true">CR</div>
+            <div>
+              <strong>Written by Pawan Pratap Singh</strong>
+              <p style="margin:0.2rem 0 0;font-size:0.9rem;">Founder &amp; developer at Cropodile. Passionate about transparent, client-side web tools that respect everyday user privacy.</p>
+            </div>
+          </div>
+
+          <section style="margin-top:2.5rem;">
+            <h2>Related Guides &amp; Tools</h2>
+            <div class="size-links">
+              <a class="size-link" href="/tools/exif-remover.html"><span class="size-link__name">EXIF Metadata Remover</span><span class="size-link__dim">Tool</span></a>
+              <a class="size-link" href="/blog/reduce-image-size-to-50kb.html"><span class="size-link__name">Reduce to 50 KB Guide</span><span class="size-link__dim">Article</span></a>
+              <a class="size-link" href="/blog/best-image-sizes-for-social-media-2026.html"><span class="size-link__name">2026 Social Image Sizes</span><span class="size-link__dim">Article</span></a>
+            </div>
+          </section>
+        </article>
+
+        <aside aria-label="Sidebar">
+          <div class="toc-box">
+            <h2 class="toc-box__title">Check Your Photos Now</h2>
+            <p style="font-size:0.88rem;margin-bottom:0.85rem;">See if your photos contain hidden GPS coordinates and wipe them 100% locally.</p>
+            <a class="btn btn--primary btn--sm" href="/tools/exif-remover.html" style="width:100%;">Open EXIF Remover</a>
+          </div>
+          <div class="ad-slot ad-slot--sidebar" aria-hidden="true"><!-- Google AdSense Sidebar Slot --></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"><noscript><div class="container" style="padding:1.5rem;"><p>&copy; Cropodile.</p></div></noscript></footer>
+  <script src="/assets/js/layout.js" defer></script>
+</body>
+</html>

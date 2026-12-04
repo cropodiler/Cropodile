@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cropodile — Free Private Online Image Tools</title>
+  <meta name="description" content="Crop, resize, compress images to exact KB, strip EXIF GPS data, and generate favicons 100% in your browser. Free, fast, no upload required.">
+  <link rel="canonical" href="https://cropodile.com/">
+  <meta name="theme-color" content="#0E6B4E">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/">
+  <meta property="og:title" content="Cropodile — Free Private Online Image Tools">
+  <meta property="og:description" content="Crop, resize, compress images to exact KB, strip EXIF GPS metadata, and generate favicons 100% locally in your browser.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cropodile — Free Private Online Image Tools">
+  <meta name="twitter:description" content="Free in-browser image tools that never upload your files to any server.">
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+
+  <!-- Google AdSense Script Spot (Uncomment and replace ca-pub-XXXXXXXXXXXXXXXX when approved)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Structured Data: Organization, WebSite, FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Cropodile",
+        "url": "https://cropodile.com/",
+        "logo": "https://cropodile.com/assets/img/logo.svg",
+        "description": "Privacy-first browser-based image utilities for cropping, compressing, EXIF metadata removal, and favicon creation."
+      },
+      {
+        "@type": "WebSite",
+        "name": "Cropodile",
+        "url": "https://cropodile.com/",
+        "description": "Free online image tools that run 100% locally inside your web browser."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos ever uploaded to Cropodile servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every Cropodile tool runs completely inside your web browser using the HTML5 Canvas and File APIs. Your images stay on your phone or computer from start to finish."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Cropodile completely free without watermarks or limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All five tools and over thirty size presets are free to use with no sign-up, no watermarks, and no daily file caps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which image file formats does Cropodile support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cropodile supports JPG, JPEG, PNG, and WebP images directly in all modern browsers. If you drop a HEIC photo, we show a clear tip on converting it locally first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress a photo to an exact size like 20 KB or 50 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Our Compress Image to KB tool uses a binary-search quality algorithm and optional progressive dimension scaling to hit exact targets like 20 KB, 50 KB, or 100 KB for online application forms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Cropodile work on mobile phones and tablets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every tool is built mobile-first with touch-friendly crop handles and responsive controls tested on iOS Safari and Android Chrome."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I know my EXIF and GPS location data was actually removed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our EXIF Metadata Remover reads JPEG APP1 tags before processing, redraws your pixels onto a clean canvas to strip all headers, and re-scans the exported image to verify zero EXIF or GPS tags remain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Cropodile offline after a page loads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a tool page has finished loading in your browser, all image processing happens offline on your CPU without needing an active internet connection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do passport presets guarantee government acceptance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our presets match widely published pixel and millimeter dimensions at 300 DPI, but official rules regarding background lighting, head height, and attire vary. Always verify with the issuing authority before submitting."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript>
+      <nav class="noscript-nav" aria-label="Fallback navigation">
+        <a href="/"><strong>Cropodile</strong></a>
+        <a href="/tools/">Tools</a>
+        <a href="/sizes/">Sizes</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__eyebrow">Privacy-first browser image studio</p>
+          <h1 class="hero__title">Crop, Resize &amp; Compress Images, Free and Private</h1>
+          <p class="hero__subtitle">
+            Snap photos to exact pixel dimensions, hit strict 50 KB upload limits, strip hidden GPS tags, and build multi-size favicons right inside your browser. Zero uploads, zero waiting.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/tools/image-cropper.html">Start Cropping</a>
+            <a class="btn btn--secondary" href="/tools/">Explore All Tools</a>
+          </div>
+
+          <ul class="hero__trust" aria-label="Privacy guarantees">
+            <li>100% in-browser</li>
+            <li>No sign-up</li>
+            <li>No watermark</li>
+            <li>Files never uploaded</li>
+          </ul>
+
+          <div class="hero__stats" aria-label="Platform capabilities">
+            <div>
+              <span class="hero__stat-val">5 Tools</span>
+              <span class="hero__stat-label">Crop, avatar, compress, EXIF &amp; icons</span>
+            </div>
+            <div>
+              <span class="hero__stat-val">33 Presets</span>
+              <span class="hero__stat-label">Social, passport, e-commerce &amp; print</span>
+            </div>
+            <div>
+              <span class="hero__stat-val">0 KB Sent</span>
+              <span class="hero__stat-label">Processed strictly on your device</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage" aria-hidden="true">
+          <div class="hero__blob hero__blob--a"></div>
+          <div class="hero__blob hero__blob--b"></div>
+
+          <div class="hero-scene">
+            <div class="hero-float-badge hero-float-badge--crop">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+              <span>1080 × 1080 px</span>
+            </div>
+
+            <div class="hero-float-badge hero-float-badge--compress">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>48.2 KB</span>
+            </div>
+
+            <div class="hero-float-badge hero-float-badge--shield">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>0 GPS Tags</span>
+            </div>
+
+            <!-- Stylised Photo Illustration + Animated Crop Frame + Peeking Crocodile Mascot -->
+            <svg class="hero-scene__svg" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="420" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D7F3E7"/>
+                  <stop offset="55%" stop-color="#EBF7F2"/>
+                  <stop offset="100%" stop-color="#FEF3C7"/>
+                </linearGradient>
+                <linearGradient id="hillBack" x1="0" y1="150" x2="420" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1A8A65"/>
+                  <stop offset="100%" stop-color="#0D5C63"/>
+                </linearGradient>
+                <linearGradient id="hillFront" x1="0" y1="190" x2="420" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0E6B4E"/>
+                  <stop offset="100%" stop-color="#094533"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Backdrop photo canvas -->
+              <rect x="0" y="0" width="420" height="300" rx="14" fill="url(#skyGrad)"/>
+              <circle cx="326" cy="74" r="32" fill="#F59E0B" fill-opacity="0.88"/>
+              <circle cx="326" cy="74" r="46" fill="#F59E0B" fill-opacity="0.18"/>
+
+              <!-- Minimal mountain landscape inside photo -->
+              <path d="M0 218 L92 128 L178 196 L262 118 L354 192 L420 156 L420 300 L0 300 Z" fill="url(#hillBack)"/>
+              <path d="M0 245 Q110 198 220 238 T420 220 L420 300 L0 300 Z" fill="url(#hillFront)"/>
+
+              <!-- Subtle dim layer behind active crop frame -->
+              <rect x="0" y="0" width="420" height="300" rx="14" fill="#071A13" fill-opacity="0.16"/>
+
+              <!-- Animated Crop Frame with Corner Handles -->
+              <g class="hero-crop-frame">
+                <rect x="92" y="54" width="214" height="164" rx="4" fill="#FFFFFF" fill-opacity="0.1" stroke="#A3E635" stroke-width="2.5"/>
+                <!-- Rule of thirds lines -->
+                <line x1="163" y1="54" x2="163" y2="218" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="235" y1="54" x2="235" y2="218" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="92" y1="109" x2="306" y2="109" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="92" y1="163" x2="306" y2="163" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- Bold L-shaped crop corner brackets -->
+                <path d="M92 74 V54 H112" stroke="#ECFDF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M286 54 H306 V74" stroke="#ECFDF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M306 198 V218 H286" stroke="#ECFDF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M112 218 H92 V198" stroke="#ECFDF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Corner circular drag handles -->
+                <circle cx="92" cy="54" r="5" fill="#A3E635" stroke="#0A3D2C" stroke-width="2"/>
+                <circle cx="306" cy="54" r="5" fill="#A3E635" stroke="#0A3D2C" stroke-width="2"/>
+                <circle cx="306" cy="218" r="5" fill="#A3E635" stroke="#0A3D2C" stroke-width="2"/>
+                <circle cx="92" cy="218" r="5" fill="#A3E635" stroke="#0A3D2C" stroke-width="2"/>
+              </g>
+
+              <!-- Friendly Crocodile Mascot Peeking from Bottom Edge -->
+              <g class="hero-croc-peek">
+                <path d="M236 300 C236 266 262 246 298 246 C334 246 364 260 374 282 C378 290 378 296 376 300 Z" fill="#15803D"/>
+                <path d="M254 300 C254 278 274 264 302 264 C328 264 352 276 360 300 Z" fill="#22C55E"/>
+                <!-- Eyes bumping above snout -->
+                <circle cx="278" cy="249" r="11" fill="#15803D"/>
+                <circle cx="312" cy="249" r="11" fill="#15803D"/>
+                <circle cx="278" cy="249" r="6.5" fill="#FFFFFF"/>
+                <circle cx="312" cy="249" r="6.5" fill="#FFFFFF"/>
+                <circle cx="279.5" cy="248.5" r="3.4" fill="#072E21"/>
+                <circle cx="313.5" cy="248.5" r="3.4" fill="#072E21"/>
+                <circle cx="281" cy="247" r="1.2" fill="#FFFFFF"/>
+                <circle cx="315" cy="247" r="1.2" fill="#FFFFFF"/>
+                <!-- Playful smile + tiny tooth -->
+                <path d="M266 284 Q306 294 348 282" stroke="#072E21" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <path d="M322 287 L326 294 L331 285" fill="#FFFFFF"/>
+                <!-- Paws resting on bottom edge -->
+                <ellipse cx="248" cy="296" rx="14" ry="7" fill="#166534"/>
+                <ellipse cx="362" cy="296" rx="14" ry="7" fill="#166534"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Header Banner Slot (Empty by default; fixed min-height prevents CLS) -->
+    <div class="container">
+      <div class="ad-slot ad-slot--banner" aria-hidden="true"><!-- Google AdSense Header Banner Slot --></div>
+    </div>
+
+    <!-- 2. Tool Cards Grid (5 Tools) -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section__kicker">Five focused utilities</p>
+          <h2>Everything you need to prepare images for web, forms &amp; print</h2>
+          <p class="section__lead">Every tool opens immediately with zero sign-up and runs cleanly on desktop and mobile browsers.</p>
+        </div>
+
+        <div class="tools-grid">
+          <a class="tool-card reveal" href="/tools/image-cropper.html">
+            <span class="tool-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+            </span>
+            <h3 class="tool-card__title">Image Cropper with Presets</h3>
+            <p class="tool-card__desc">Crop to exact pixel, millimeter, centimeter, or inch sizes at 72–300 DPI. Includes 33 presets for social media, passports, e-commerce, and prints.</p>
+            <span class="tool-card__cta">Open Image Cropper &rarr;</span>
+          </a>
+
+          <a class="tool-card reveal" href="/tools/circle-avatar-maker.html">
+            <span class="tool-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M7 18.2a6 6 0 0 1 10 0"/></svg>
+            </span>
+            <h3 class="tool-card__title">Circle &amp; Rounded Avatar Maker</h3>
+            <p class="tool-card__desc">Create crisp circular, rounded-square, or squircle profile avatars with transparent PNG backgrounds, custom rings, and 128–1024 px sizes.</p>
+            <span class="tool-card__cta">Create Avatar &rarr;</span>
+          </a>
+
+          <a class="tool-card reveal" href="/tools/compress-image-to-kb.html">
+            <span class="tool-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+            </span>
+            <h3 class="tool-card__title">Compress Image to Target KB</h3>
+            <p class="tool-card__desc">Hit exact file-size limits like 20 KB, 50 KB, or 100 KB automatically. Process single images or bulk batches and download everything as a ZIP.</p>
+            <span class="tool-card__cta">Compress to KB &rarr;</span>
+          </a>
+
+          <a class="tool-card reveal" href="/tools/exif-remover.html">
+            <span class="tool-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3 class="tool-card__title">EXIF &amp; GPS Metadata Remover</h3>
+            <p class="tool-card__desc">Inspect hidden camera settings, timestamps, and GPS coordinates inside JPEG photos, then wipe all metadata clean in single or bulk mode.</p>
+            <span class="tool-card__cta">Strip EXIF Data &rarr;</span>
+          </a>
+
+          <a class="tool-card reveal" href="/tools/favicon-generator.html">
+            <span class="tool-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            </span>
+            <h3 class="tool-card__title">Favicon &amp; App Icon Generator</h3>
+            <p class="tool-card__desc">Turn one square logo into a complete favicon pack: 16–512 px PNGs, a real multi-size .ico file, site.webmanifest, and copy-ready HTML tags.</p>
+            <span class="tool-card__cta">Generate Favicons &rarr;</span>
+          </a>
+
+          <a class="tool-card reveal" href="/sizes/">
+            <span class="tool-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <h3 class="tool-card__title">33 Preset Crop Templates</h3>
+            <p class="tool-card__desc">Skip looking up dimensions. Jump straight into dedicated cropper pages preconfigured for passports, YouTube, Instagram, Etsy, Amazon, and A4.</p>
+            <span class="tool-card__cta">Browse All Sizes &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Popular Crop Sizes Quick Links -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section__kicker">Popular crop sizes</p>
+          <h2>Jump straight into preconfigured size templates</h2>
+          <p class="section__lead">Each page loads the interactive cropper already locked to the exact aspect ratio and output dimensions.</p>
+        </div>
+
+        <div class="size-links reveal">
+          <a class="size-link" href="/sizes/crop-photo-to-indian-passport-size.html">
+            <span class="size-link__name">Indian Passport Photo</span>
+            <span class="size-link__dim">35×45 mm</span>
+          </a>
+          <a class="size-link" href="/sizes/crop-photo-to-us-passport-size.html">
+            <span class="size-link__name">US Passport Photo</span>
+            <span class="size-link__dim">2×2 in</span>
+          </a>
+          <a class="size-link" href="/sizes/instagram-post-size-cropper.html">
+            <span class="size-link__name">Instagram Post</span>
+            <span class="size-link__dim">1080×1080</span>
+          </a>
+          <a class="size-link" href="/sizes/instagram-story-size-cropper.html">
+            <span class="size-link__name">Instagram Story</span>
+            <span class="size-link__dim">1080×1920</span>
+          </a>
+          <a class="size-link" href="/sizes/youtube-thumbnail-size-cropper.html">
+            <span class="size-link__name">YouTube Thumbnail</span>
+            <span class="size-link__dim">1280×720</span>
+          </a>
+          <a class="size-link" href="/sizes/linkedin-banner-size-cropper.html">
+            <span class="size-link__name">LinkedIn Banner</span>
+            <span class="size-link__dim">1584×396</span>
+          </a>
+          <a class="size-link" href="/sizes/facebook-cover-size-cropper.html">
+            <span class="size-link__name">Facebook Cover</span>
+            <span class="size-link__dim">820×312</span>
+          </a>
+          <a class="size-link" href="/sizes/etsy-listing-image-size-cropper.html">
+            <span class="size-link__name">Etsy Listing Photo</span>
+            <span class="size-link__dim">2000×1500</span>
+          </a>
+          <a class="size-link" href="/sizes/amazon-product-image-size-cropper.html">
+            <span class="size-link__name">Amazon Product</span>
+            <span class="size-link__dim">2000×2000</span>
+          </a>
+          <a class="size-link" href="/sizes/crop-photo-to-4x6-print-size.html">
+            <span class="size-link__name">4×6 Photo Print</span>
+            <span class="size-link__dim">1200×1800</span>
+          </a>
+          <a class="size-link" href="/sizes/crop-photo-to-a4-size.html">
+            <span class="size-link__name">A4 Print Size</span>
+            <span class="size-link__dim">2480×3508</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works (3 Steps) -->
+    <section class="section">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section__kicker">How it works</p>
+          <h2>Three steps from raw photo to ready-to-upload file</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-card__num">01. Select or Drop</div>
+            <h3>Open images directly from your device</h3>
+            <p>Drag and drop a JPG, PNG, or WebP file, tap to browse your camera roll, or press Ctrl+V to paste straight from your clipboard. Nothing transfers over the network.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-card__num">02. Adjust Locally</div>
+            <h3>Frame, resize, strip, or target exact KB</h3>
+            <p>Pick a social or passport preset, drag the crop corners, choose your target file size in kilobytes, or inspect embedded EXIF tags in real time.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-card__num">03. Save Instantly</div>
+            <h3>Download single files or clean ZIP packs</h3>
+            <p>Your browser exports the final image via HTML5 Canvas with zero watermarks and zero wait queues. Close the tab and your temporary memory is cleared immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why Cropodile Feature Grid -->
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section__kicker">Why Cropodile</p>
+          <h2>Built for privacy, speed, and everyday image workflows</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <h3 class="feature-card__title">True Zero-Upload Privacy</h3>
+            <p class="feature-card__desc">Passport headshots, scanned documents, and family photos never touch a remote server or third-party cloud bucket.</p>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="feature-card__title">Instant Local Speed</h3>
+            <p class="feature-card__desc">Because there is no upload or download round-trip, cropping or compressing a 10 MB camera photo finishes in milliseconds.</p>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="feature-card__title">Always Free, Zero Watermarks</h3>
+            <p class="feature-card__desc">No hidden paywalls, no credit packs, and no logos stamped onto your finished exports. Download full-resolution files freely.</p>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="feature-card__title">Works Even When Offline</h3>
+            <p class="feature-card__desc">Once a Cropodile page loads in your browser, you can keep cropping, stripping EXIF tags, and zipping batches on an airplane or spotty Wi-Fi.</p>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="feature-card__title">Touch &amp; Mobile Friendly</h3>
+            <p class="feature-card__desc">Every drag handle, zoom slider, and preset button responds smoothly to fingers on iOS Safari and Android Chrome as well as desktop mice.</p>
+          </div>
+          <div class="feature-card reveal">
+            <h3 class="feature-card__title">Correct EXIF Orientation</h3>
+            <p class="feature-card__desc">Smartphone portrait photos never flip sideways unexpectedly. Cropodile respects embedded camera orientation tags before every edit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Rich SEO Content Block (650+ words) -->
+    <section class="section">
+      <div class="container prose reveal">
+        <h2>Why In-Browser Image Tools Are Safer and Faster Than Cloud Converters</h2>
+        <p>
+          Every day, millions of people search for a quick way to crop a passport photo, shrink a scanned signature below 50 KB for a government or university portal, or remove location data from a picture before posting it on a classifieds site. Most traditional online image editors solve those tasks by uploading your original file to a remote web server, processing it on someone else's machine, and sending back a download link. Even when a cloud service promises to delete files after an hour, your personal documents still travel across the public internet, pass through load balancers, and sit temporarily on disk where misconfigurations or third-party logs can expose them.
+        </p>
+        <p>
+          Cropodile takes a fundamentally different architectural approach. Modern web browsers already include fast, native graphics engines through the HTML5 Canvas API, File API, Blob encoding, and Typed Arrays. By running every single algorithm directly inside your browser tab, Cropodile eliminates the server upload step completely. When you drop a headshot into our <a href="/tools/image-cropper.html">Image Cropper</a> or a batch of ten product photos into our <a href="/tools/compress-image-to-kb.html">Compress Image to KB</a> utility, your browser reads the bytes straight from local storage, performs the math on your device's processor, and hands you a freshly encoded file in memory.
+        </p>
+
+        <h3>What You Can Accomplish With Cropodile</h3>
+        <p>
+          Rather than overwhelming you with complex desktop photo layers you rarely touch, Cropodile focuses on the five image preparation tasks people actually need every week:
+        </p>
+        <ul>
+          <li><strong>Precision Cropping &amp; Unit Conversion:</strong> Match exact social media ratios like Instagram 1:1 or YouTube 16:9, or work in physical millimeters, centimeters, and inches at 300 DPI for crisp <a href="/sizes/crop-photo-to-indian-passport-size.html">Indian</a>, <a href="/sizes/crop-photo-to-us-passport-size.html">US</a>, UK, and Schengen passport prints as well as <a href="/sizes/crop-photo-to-4x6-print-size.html">4×6</a> and <a href="/sizes/crop-photo-to-a4-size.html">A4</a> pages.</li>
+          <li><strong>Exact Kilobyte Compression:</strong> Many exam forms, visa applications, and HR onboarding portals reject any upload larger than 20 KB, 50 KB, or 100 KB. Instead of forcing you to guess quality percentages by trial and error, Cropodile runs an automatic binary search over JPEG and WebP compression levels—and gently scales dimensions only when necessary—to land right under your target size while preserving as much sharpness as possible.</li>
+          <li><strong>Clean Transparent Avatars:</strong> Turn rectangular portraits into centered circles, smooth rounded squares, or modern squircles with optional rings and transparent PNG backgrounds using the <a href="/tools/circle-avatar-maker.html">Circle Avatar Maker</a>.</li>
+          <li><strong>Verifiable EXIF &amp; GPS Removal:</strong> Smartphone photos routinely store exact latitude and longitude coordinates, camera serial details, and capture timestamps inside hidden JPEG headers. Our <a href="/tools/exif-remover.html">EXIF Metadata Remover</a> decodes and displays those fields locally, strips every header by re-rendering the clean pixel grid, and scans the resulting file to confirm zero EXIF or GPS fields remain.</li>
+          <li><strong>Production-Ready Favicon Packs:</strong> Web developers and store owners can drop a single logo into our <a href="/tools/favicon-generator.html">Favicon Generator</a> to receive all standard PNG icon sizes (16×16 through 512×512), a genuine multi-resolution <code>favicon.ico</code> binary, a valid <code>site.webmanifest</code> file, and ready-to-paste HTML tags bundled inside a single ZIP archive.</li>
+        </ul>
+
+        <h3>Speed Without Bandwidth Bottlenecks</h3>
+        <p>
+          Privacy is not the only advantage of client-side processing. Uploading five 8 MB smartphone photos over mobile data or cafe Wi-Fi can easily take thirty seconds before a cloud tool even starts compressing them. On Cropodile, local file reading happens at disk speed. You can preview crops interactively, compare before-and-after kilobyte counts, and export entire bulk ZIP archives in seconds—even if your internet connection drops halfway through your workflow. Check our <a href="/blog/">Image Optimization Blog</a> for step-by-step guides on hitting strict file sizes, choosing the right social dimensions, and safeguarding photo privacy.
+        </p>
+
+        <!-- AdSense In-Content Slot -->
+        <div class="ad-slot ad-slot--incontent" aria-hidden="true"><!-- Google AdSense In-Content Slot --></div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ Accordion (8 Questions) -->
+    <section class="section section--subtle" id="faq">
+      <div class="container">
+        <div class="section__header reveal">
+          <p class="section__kicker">Frequently asked questions</p>
+          <h2>Quick answers about privacy, formats, and quality</h2>
+        </div>
+
+        <div class="faq reveal">
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-1">
+              <span>Are my photos ever uploaded to Cropodile servers?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-1" hidden>
+              <p>No. Every Cropodile tool executes locally inside your browser using JavaScript, HTML5 Canvas, and the File API. You can even open your browser's Network tab while cropping or compressing and verify that zero image bytes leave your device.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-2">
+              <span>Is Cropodile free, and do exported files include a watermark?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-2" hidden>
+              <p>Cropodile is 100% free with no account registration, no usage quotas, and zero watermarks on any exported JPG, PNG, WebP, ICO, or ZIP file.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-3">
+              <span>Which image formats are supported?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-3" hidden>
+              <p>All tools support JPG/JPEG, PNG, and WebP natively. If you drop an Apple HEIC file that your browser cannot decode locally, Cropodile detects the file signature and displays clear instructions for exporting it as JPG or PNG on your device first.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-4">
+              <span>How does the exact KB compressor hit targets like 50 KB?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-4" hidden>
+              <p>Our compressor performs a fast binary search over encoder quality values using <code>canvas.toBlob()</code> to find the highest visual quality that stays below your target byte limit. If even minimum acceptable quality exceeds the target, it progressively scales dimensions down cleanly until the limit is met.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-5">
+              <span>Can I process multiple images at once?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-5" hidden>
+              <p>Yes. Both the Compress Image to KB tool and the EXIF Metadata Remover support bulk uploads with per-file status and one-click ZIP packaging built completely in vanilla JavaScript.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-6">
+              <span>Does Cropodile work on iPhones, Android phones, and tablets?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-6" hidden>
+              <p>Yes. Every tool uses responsive layouts and unified pointer/touch events so you can drag crop handles, pan avatars, and download results smoothly on iOS Safari, Android Chrome, Firefox, and Edge.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-7">
+              <span>Does removing EXIF data reduce my photo quality?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-7" hidden>
+              <p>Our EXIF remover exports JPEG files at 94% quality (or lossless PNG if selected), preserving crisp visual detail while completely removing hidden GPS coordinates, device identifiers, and capture dates.</p>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="home-faq-8">
+              <span>Do passport crop presets guarantee acceptance by government portals?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="home-faq-8" hidden>
+              <p>Cropodile presets match standard published pixel and millimeter specifications at 300 DPI, but official authorities also enforce rules on background color, lighting, glasses, and head positioning that can change at any time. Always confirm current rules with your issuing agency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Final Call-to-Action Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Ready to edit your image without uploading it?</h2>
+            <p>Open the interactive cropper with 33 built-in presets or pick any tool from the hub—everything runs right here in your browser.</p>
+          </div>
+          <a class="btn btn--cta-light" href="/tools/image-cropper.html">Open Image Cropper</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript>
+      <div class="container" style="padding:1.5rem;">
+        <p>&copy; Cropodile. Your images never leave your device. <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms-and-conditions.html">Terms</a> · <a href="/contact.html">Contact</a></p>
+      </div>
+    </noscript>
+  </footer>
+
+  <script src="/assets/js/layout.js" defer></script>
+  <script src="/assets/js/home.js" defer></script>
+</body>
+</html>

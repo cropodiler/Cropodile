@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Cropodile — Privacy-First Browser Image Tools</title>
+  <meta name="description" content="Learn why Cropodile was created, how our zero-upload browser architecture protects your photos, our core design values, and what we are building next.">
+  <link rel="canonical" href="https://cropodile.com/about.html">
+  <meta name="theme-color" content="#0E6B4E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/about.html">
+  <meta property="og:title" content="About Cropodile — Privacy-First Browser Image Tools">
+  <meta property="og:description" content="Our mission: fast, trustworthy, 100% in-browser image tools that never upload your files to any remote server.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Cropodile">
+  <meta name="twitter:description" content="Built for privacy, speed, and everyday image workflows without uploads.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <!-- Google AdSense Script Spot -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cropodile.com/" },
+      { "@type": "ListItem", "position": 2, "name": "About", "item": "https://cropodile.com/about.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav"><a href="/">Cropodile</a><a href="/tools/">Tools</a><a href="/sizes/">Sizes</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></noscript>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">About Us</li>
+        </ol>
+      </nav>
+
+      <section class="page-hero">
+        <h1>About Cropodile</h1>
+        <p class="page-hero__intro">A simple promise behind every tool we build: your personal photos, passport headshots, and brand assets should never have to leave your device just to be cropped or resized.</p>
+      </section>
+
+      <article class="prose section" style="padding-top:1rem;">
+        <h2>Our Story &amp; Why We Built Cropodile</h2>
+        <p>Cropodile started out of everyday frustration. Needing to trim a single passport photo to 35×45 mm and squeeze it under 50 KB for an online portal shouldn't require installing a gigabyte-sized desktop suite—nor should it force you to upload a clear photograph of your face, your signature, or your family's home GPS coordinates to an unknown web server crowded with fake download buttons and aggressive pop-ups.</p>
+        <p>When we looked closely at what modern web browsers are already capable of, the answer was obvious. Chrome, Safari, Firefox, and Edge on both desktops and smartphones ship with remarkably fast native graphics pipelines: the HTML5 Canvas API, File API, Blob encoding, and binary Typed Arrays. Almost every everyday image editing task—cropping to millimeter print dimensions, creating transparent circular avatars, binary-searching JPEG compression to hit an exact kilobyte cap, stripping JPEG EXIF headers, and even packing binary <code>.ico</code> and <code>.zip</code> files—can run completely locally on your own processor in milliseconds.</p>
+        <p>We founded Cropodile (maintained by Pawan Pratap Singh) to turn those native browser capabilities into a clean, trustworthy, zero-clutter toolbox that anyone can use for free without creating an account.</p>
+
+        <h2>How Our Privacy-First Architecture Works</h2>
+        <p>When you open any Cropodile page, your browser downloads lightweight static HTML, CSS, and vanilla JavaScript files. The moment you drop or select an image, your browser reads the file directly from your device's local disk into temporary tab memory. No image bytes are posted to a backend API, no file is queued on a cloud worker, and no temporary copies sit in an S3 bucket waiting for a scheduled deletion script.</p>
+        <p>You do not have to take our word for it: open your browser's Developer Tools Network panel while cropping or compressing a batch of photos on Cropodile, and you will see zero outgoing image uploads. Better yet, once a tool page has finished loading, you can turn on Airplane Mode and every single tool keeps working seamlessly.</p>
+
+        <h2>Our Core Values</h2>
+        <ul>
+          <li><strong>Privacy by architecture, not just by policy:</strong> The safest way to protect user uploads is to never collect or transmit them in the first place.</li>
+          <li><strong>Speed and restraint:</strong> Zero bloated JavaScript frameworks, zero sign-up walls, and zero artificial countdown timers before letting you download your own file.</li>
+          <li><strong>Honest, accessible design:</strong> Keyboard-navigable controls, WCAG AA contrast in both light and dark themes, reduced-motion support, and transparent plain-language explanations of every specification.</li>
+          <li><strong>Free access supported transparently:</strong> Cropodile is free to use without watermarks or daily quotas. To keep the domain and hosting sustainable over the long term, we plan to support the site through clearly separated, non-intrusive display advertising that never interferes with your workspace.</li>
+        </ul>
+
+        <h2>What Is Planned Next</h2>
+        <p>We continuously expand our preset library as social platforms and print standards evolve, and we are exploring additional 100% client-side utilities—such as offline WebP/AVIF batch conversion, printable multi-copy passport sheet layouts (placing four or six ID photos onto a single 4×6 print sheet), and accessible color-contrast inspection for web thumbnails. Have an idea for a size preset or tool that would save you time? Reach out anytime via our <a href="/contact.html">Contact page</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"><noscript><div class="container" style="padding:1.5rem;"><p>&copy; Cropodile.</p></div></noscript></footer>
+  <script src="/assets/js/layout.js" defer></script>
+</body>
+</html>

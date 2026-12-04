@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circle &amp; Rounded Avatar Maker (Transparent PNG) — Cropodile</title>
+  <meta name="description" content="Crop any photo into a crisp circle, rounded square, or squircle avatar with transparent PNG export, custom border rings, and 128–1024 px sizes.">
+  <link rel="canonical" href="https://cropodile.com/tools/circle-avatar-maker.html">
+  <meta name="theme-color" content="#0E6B4E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/tools/circle-avatar-maker.html">
+  <meta property="og:title" content="Circle &amp; Rounded Avatar Maker (Transparent PNG) — Cropodile">
+  <meta property="og:description" content="Create transparent circular, rounded-square, or squircle profile pictures privately in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Circle &amp; Rounded Avatar Maker — Cropodile">
+  <meta name="twitter:description" content="Free in-browser circle, rounded-square, and squircle PNG avatar creator.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <!-- Google AdSense Script Spot
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cropodile Circle Avatar Maker",
+        "url": "https://cropodile.com/tools/circle-avatar-maker.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Circle, rounded-square with custom radius, and iOS-style squircle masks",
+          "Transparent PNG export with alpha channel",
+          "Optional colored border ring and solid canvas background",
+          "Interactive drag-to-pan and zoom controls",
+          "128px, 256px, 512px, and 1024px export presets"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cropodile.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://cropodile.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Circle Avatar Maker", "item": "https://cropodile.com/tools/circle-avatar-maker.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are the corners outside the circle truly transparent?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Unless you check Solid Background Color, Cropodile exports a 32-bit PNG with full alpha transparency outside your chosen shape." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a squircle avatar shape?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A squircle is a mathematical superellipse between a square and a circle, popularized by iOS app icons and modern team directories for softer corner transitions." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which pixel size should I pick for LinkedIn, Slack, or Discord?",
+            "acceptedAnswer": { "@type": "Answer", "text": "512×512 px is the sweet spot for LinkedIn, Slack, GitHub, and Discord, while 1024×1024 px gives extra sharpness for slide decks and print resumes." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add a brand-colored ring around my profile picture?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Increase the Border Width slider and pick any hex color to add a clean, anti-aliased ring around your circle, rounded square, or squircle." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my portrait ever leave my computer?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Canvas clipping and PNG encoding run 100% locally inside your web browser." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav"><a href="/">Cropodile</a><a href="/tools/">Tools</a><a href="/sizes/">Sizes</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></noscript>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li aria-current="page">Circle Avatar Maker</li>
+        </ol>
+      </nav>
+
+      <section class="page-hero">
+        <h1>Circle, Rounded &amp; Squircle Avatar Maker</h1>
+        <p class="page-hero__intro">Turn any portrait or logo into a perfectly centered circle, rounded-square, or smooth squircle avatar with transparent PNG export, custom border rings, and instant local rendering.</p>
+      </section>
+
+      <section class="tool-shell" id="avatar-tool-root" aria-label="Circle Avatar Maker Workspace">
+        <div class="alert alert--error" id="avatar-error" role="alert" hidden></div>
+
+        <div class="dropzone" id="avatar-dropzone" tabindex="0" role="button" aria-label="Upload an image to create an avatar">
+          <div class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M7 18.2a6 6 0 0 1 10 0"/></svg>
+          </div>
+          <p class="dropzone__title">Drop a portrait or logo here, click to browse, or paste from clipboard</p>
+          <p class="dropzone__hint">Supports JPG, PNG, and WebP. Transparent PNG export runs 100% in your browser.</p>
+          <label class="btn btn--primary" for="avatar-file-input">Choose Image</label>
+          <input id="avatar-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/*" class="sr-only">
+        </div>
+
+        <div id="avatar-workspace" hidden>
+          <div class="workspace-grid">
+            <div>
+              <div class="stage-box stage-box--checker">
+                <canvas id="avatar-canvas" width="340" height="340" class="cropper-canvas" data-testid="avatar-canvas" aria-label="Avatar preview canvas. Drag to reposition your photo inside the mask."></canvas>
+                <p style="margin:0.75rem 0 0;font-size:0.84rem;color:var(--text-muted);">Drag directly on the preview to pan your photo inside the shape.</p>
+              </div>
+              <div class="metrics-strip" style="margin-top:0.9rem;">
+                <div>
+                  <span class="metric__label">Original</span>
+                  <span class="metric__value" id="avatar-orig-meta">—</span>
+                </div>
+                <div>
+                  <span class="metric__label">Export</span>
+                  <span class="metric__value" id="avatar-out-meta">512 × 512 px · PNG</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel">
+              <div class="field-group">
+                <span class="field-label">Mask Shape</span>
+                <div class="segmented" id="avatar-shape-btns">
+                  <button type="button" class="seg-btn is-active" data-shape="circle">Circle</button>
+                  <button type="button" class="seg-btn" data-shape="rounded">Rounded Square</button>
+                  <button type="button" class="seg-btn" data-shape="squircle">Squircle</button>
+                </div>
+              </div>
+
+              <div class="field-group" id="avatar-radius-wrap" hidden>
+                <label class="field-label" for="avatar-radius">
+                  <span>Corner Radius</span>
+                  <span class="tabular-nums" id="avatar-radius-val">22%</span>
+                </label>
+                <input class="field-range" type="range" id="avatar-radius" min="4" max="48" value="22">
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Export Resolution</span>
+                <div class="segmented" id="avatar-size-btns">
+                  <button type="button" class="seg-btn" data-size="128">128 px</button>
+                  <button type="button" class="seg-btn" data-size="256">256 px</button>
+                  <button type="button" class="seg-btn is-active" data-size="512">512 px</button>
+                  <button type="button" class="seg-btn" data-size="1024">1024 px</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="avatar-zoom">
+                  <span>Zoom</span>
+                  <span class="tabular-nums" id="avatar-zoom-val">100%</span>
+                </label>
+                <input class="field-range" type="range" id="avatar-zoom" min="100" max="300" value="100" step="2">
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="avatar-border-width">
+                    <span>Border Ring</span>
+                    <span class="tabular-nums" id="avatar-border-width-val">0 px</span>
+                  </label>
+                  <input class="field-range" type="range" id="avatar-border-width" min="0" max="40" value="0">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="avatar-border-color">Border Color</label>
+                  <input class="field-input" type="color" id="avatar-border-color" value="#0E6B4E" style="padding:0.2rem;height:42px;">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="avatar-use-bg">
+                    <span>Solid Background</span>
+                    <input type="checkbox" id="avatar-use-bg">
+                  </label>
+                  <span style="font-size:0.78rem;color:var(--text-muted);">Unchecked = transparent PNG</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="avatar-bg-color">Background Color</label>
+                  <input class="field-input" type="color" id="avatar-bg-color" value="#FFFFFF" disabled style="padding:0.2rem;height:42px;">
+                </div>
+              </div>
+
+              <div class="toolbar-inline">
+                <button type="button" class="btn btn--primary" id="avatar-download-btn" style="flex:1;">Download Transparent PNG</button>
+                <button type="button" class="btn btn--ghost" id="avatar-reset-btn">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot ad-slot--incontent" aria-hidden="true"><!-- Google AdSense In-Content Slot --></div>
+
+      <article class="prose section" style="padding-top:1.5rem;">
+        <h2>How to Make a Transparent Circle or Squircle Avatar</h2>
+        <ol>
+          <li><strong>Add your photo:</strong> Drop any headshot, illustration, or brand monogram into the upload box, select a file from your device, or press Ctrl+V to paste directly from your clipboard.</li>
+          <li><strong>Select your silhouette:</strong> Choose a classic <em>Circle</em>, a <em>Rounded Square</em> with an adjustable corner-radius slider, or a continuous-curve <em>Squircle</em>.</li>
+          <li><strong>Pan and zoom to center eyes:</strong> Drag your image directly inside the checkerboard stage and pull the Zoom slider until your face or logo sits comfortably with balanced margins.</li>
+          <li><strong>Style an optional border ring:</strong> Slide <em>Border Ring</em> above 0 px and pick a complimentary accent color to help your avatar stand out on both light and dark social feeds.</li>
+          <li><strong>Choose resolution and export:</strong> Pick 128, 256, 512, or 1024 px and click <em>Download Transparent PNG</em>.</li>
+        </ol>
+
+        <h2>Why Use a Dedicated Transparent PNG Avatar Tool?</h2>
+        <p>Many websites, email signatures, pitch decks, and newsletter templates display uploaded square images as hard-edged boxes unless you pre-mask the corners yourself. Using heavy desktop design software just to clip a headshot into a circle takes far longer than necessary, while server-based circle croppers often force logins, shrink exports to low resolution, or stamp subtle watermarks in the corner. Cropodile clips your image mathematically with sub-pixel anti-aliasing on an HTML5 Canvas so curved edges look razor-sharp on Retina and 4K displays.</p>
+        <ul>
+          <li><strong>True 32-Bit Alpha Transparency:</strong> Corners outside the circle, rounded square, or squircle remain completely invisible so your avatar blends onto colored banners, PDF resumes, Google Docs, and dark-mode websites without white corner boxes.</li>
+          <li><strong>Continuous-Curve Squircle Math:</strong> Rather than approximating a squircle with standard arcs, Cropodile computes a true superellipse curve (<code>|x/r|⁴ + |y/r|⁴ = 1</code>), giving icons and team portraits the smooth curvature seen in modern operating systems.</li>
+          <li><strong>Brand Ring Accent Control:</strong> Adding a subtle 10–18 px border in your company's brand color instantly creates visual cohesion across an entire team's Slack, LinkedIn, or "Meet the Team" grid.</li>
+          <li><strong>Flexible Solid Background Override:</strong> Need an opaque square with a soft background color behind a circular ring for platforms that flatten transparency to black? Toggle <em>Solid Background</em> and choose any custom hex color in one click.</li>
+        </ul>
+
+        <h2>Tips for Great Profile Pictures Across Platforms</h2>
+        <ul>
+          <li><strong>Use 512×512 px as your universal master:</strong> Most platforms—including LinkedIn, GitHub, Discord, Slack, Gravatar, and X—display avatars between 40 px and 400 px wide. Exporting at 512 px keeps file weight light while providing crisp 2× Retina density everywhere. Choose 1024 px if you plan to embed the avatar in high-resolution keynote slides or printed handouts.</li>
+          <li><strong>Center the eyes slightly above the midline:</strong> Placing the eyes just above the horizontal center of the circle prevents the awkward "sinking head" look and leaves balanced space for shoulders at the bottom curve.</li>
+          <li><strong>Test contrast against light and dark themes:</strong> If your headshot has a dark background and you add no ring, it can disappear on dark-mode apps like Discord or X. A thin light-teal or off-white border separates the circular edge cleanly on every theme.</li>
+          <li><strong>Optimize file weight afterward if needed:</strong> Transparent PNGs are lossless and crisp, which makes them larger than JPGs. If an email signature host caps image weight at 50 KB, pick 256×256 px or run your finished image through our <a href="/tools/compress-image-to-kb.html">Compress Image to KB</a> utility.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="av-faq-1">
+              <span>Are the corners outside the circle truly transparent?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="av-faq-1" hidden>
+              <p>Yes. The checkerboard pattern behind the preview represents full transparency. As long as <em>Solid Background</em> stays unchecked, the exported PNG contains a genuine transparent alpha channel.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="av-faq-2">
+              <span>What is the difference between a Rounded Square and a Squircle?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="av-faq-2" hidden>
+              <p>A rounded square connects straight edges with circular corner arcs. A squircle uses a continuous superellipse curve where the straight sides flow seamlessly into the corners—ideal for modern app icons and SaaS avatars.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="av-faq-3">
+              <span>Which size should I choose for email signatures and LinkedIn?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="av-faq-3" hidden>
+              <p>Use 256×256 px for fast-loading HTML email signatures and 512×512 px for LinkedIn, Slack, GitHub, and YouTube channel icons.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="av-faq-4">
+              <span>Can I move my photo if my face isn't centered?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="av-faq-4" hidden>
+              <p>Yes. Click or touch directly on the preview image and drag in any direction to re-center your subject, and combine with the Zoom slider to crop tighter.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="av-faq-5">
+              <span>Is there any watermark or limit on how many avatars I can make?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="av-faq-5" hidden>
+              <p>None at all. Create as many team headshots or icons as you need completely free, with zero watermarks and zero server uploads.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Related Tools</h2>
+        <div class="size-links" style="margin-top:1rem;">
+          <a class="size-link" href="/tools/image-cropper.html"><span class="size-link__name">Image Cropper</span><span class="size-link__dim">33 Presets</span></a>
+          <a class="size-link" href="/tools/favicon-generator.html"><span class="size-link__name">Favicon Generator</span><span class="size-link__dim">.ico + PNG</span></a>
+          <a class="size-link" href="/tools/compress-image-to-kb.html"><span class="size-link__name">Compress Image to KB</span><span class="size-link__dim">Exact KB</span></a>
+          <a class="size-link" href="/sizes/linkedin-banner-size-cropper.html"><span class="size-link__name">LinkedIn Banner</span><span class="size-link__dim">1584×396</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript><div class="container" style="padding:1.5rem;"><p>&copy; Cropodile. Your images never leave your device.</p></div></noscript>
+  </footer>
+  <script src="/assets/js/layout.js" defer></script>
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/avatar.js" defer></script>
+</body>
+</html>

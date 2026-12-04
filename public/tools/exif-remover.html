@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXIF &amp; GPS Metadata Remover (Private) — Cropodile</title>
+  <meta name="description" content="Inspect and remove hidden EXIF camera tags, timestamps, and GPS location coordinates from JPEG, PNG, and WebP photos 100% locally in your browser.">
+  <link rel="canonical" href="https://cropodile.com/tools/exif-remover.html">
+  <meta name="theme-color" content="#0E6B4E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/tools/exif-remover.html">
+  <meta property="og:title" content="EXIF &amp; GPS Metadata Remover (Private) — Cropodile">
+  <meta property="og:description" content="Inspect embedded GPS coordinates and strip all EXIF metadata privately in single or bulk mode with ZIP export.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EXIF &amp; GPS Metadata Remover — Cropodile">
+  <meta name="twitter:description" content="Verify and wipe hidden GPS and camera metadata right inside your browser.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <!-- Google AdSense Script Spot
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cropodile EXIF Metadata Remover",
+        "url": "https://cropodile.com/tools/exif-remover.html",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Lightweight client-side JPEG EXIF and GPS parser",
+          "Displays detected camera model, shutter, ISO, capture date, and GPS coordinates",
+          "Re-renders pixels to HTML5 Canvas to completely strip metadata",
+          "Post-export verification confirming 0 EXIF and 0 GPS tags remaining",
+          "Bulk processing with ZIP archive download"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cropodile.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://cropodile.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "EXIF Metadata Remover", "item": "https://cropodile.com/tools/exif-remover.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is it ironic to use a server-based EXIF remover?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Uploading a photo with your home GPS coordinates to an unknown server exposes the very location data you are trying to hide. Cropodile strips EXIF tags 100% locally on your own device." }
+          },
+          {
+            "@type": "Question",
+            "name": "What metadata can Cropodile detect before stripping?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cropodile parses standard JPEG APP1 EXIF blocks including GPS latitude/longitude, camera make and model, editing software, capture date and time, aperture, shutter speed, ISO, focal length, and orientation." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you verify that all metadata is actually gone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "After redrawing the clean pixel grid and exporting a fresh file, Cropodile immediately runs its EXIF parser over the exported bytes to verify zero EXIF or GPS tags remain." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I strip metadata from a folder of photos at once?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select or drag multiple photos, click Strip All EXIF & GPS Data, and download them all in one clean ZIP archive." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does stripping EXIF change how my photo looks?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Orientation is baked upright before export and JPEG outputs use 94% quality (or lossless PNG if chosen), keeping visual quality virtually indistinguishable from the original." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav"><a href="/">Cropodile</a><a href="/tools/">Tools</a><a href="/sizes/">Sizes</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></noscript>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li aria-current="page">EXIF Metadata Remover</li>
+        </ol>
+      </nav>
+
+      <section class="page-hero">
+        <h1>EXIF &amp; GPS Metadata Remover</h1>
+        <p class="page-hero__intro">Inspect hidden camera settings, capture dates, and exact GPS location coordinates embedded inside your photos, then strip every tag cleanly right inside your browser—single or bulk.</p>
+      </section>
+
+      <section class="tool-shell" id="exif-tool-root" aria-label="EXIF Metadata Remover Workspace">
+        <div class="alert alert--error" id="exif-error" role="alert" hidden></div>
+
+        <div class="dropzone" id="exif-dropzone" tabindex="0" role="button" aria-label="Upload photos to inspect and remove EXIF metadata">
+          <div class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <p class="dropzone__title">Drop photos to inspect EXIF &amp; GPS tags, click to browse, or paste</p>
+          <p class="dropzone__hint">Supports JPG, PNG, and WebP in single or bulk mode. Your location data never leaves your browser.</p>
+          <label class="btn btn--primary" for="exif-file-input">Choose Photo(s)</label>
+          <input id="exif-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple class="sr-only">
+        </div>
+
+        <div id="exif-workspace" hidden style="margin-top:1.5rem;">
+          <div class="toolbar-inline" style="align-items:center;justify-content:space-between;margin-bottom:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+              <label for="exif-format" class="field-label" style="margin:0;">Export Format:</label>
+              <select class="field-select" id="exif-format" style="width:auto;min-width:170px;">
+                <option value="original" selected>Keep Original Format</option>
+                <option value="image/jpeg">JPG (.jpg)</option>
+                <option value="image/png">PNG (.png)</option>
+                <option value="image/webp">WebP (.webp)</option>
+              </select>
+            </div>
+            <div class="toolbar-inline">
+              <button type="button" class="btn btn--primary" id="exif-strip-btn">Strip All EXIF &amp; GPS Data</button>
+              <button type="button" class="btn btn--secondary" id="exif-zip-btn" disabled>Download ZIP</button>
+              <button type="button" class="btn btn--ghost" id="exif-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="alert alert--success" id="exif-verify-banner" role="status" hidden></div>
+          <div class="file-queue" id="exif-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="ad-slot ad-slot--incontent" aria-hidden="true"><!-- Google AdSense In-Content Slot --></div>
+
+      <article class="prose section" style="padding-top:1.5rem;">
+        <h2>Why Removing GPS and EXIF Metadata Matters for Your Privacy</h2>
+        <p>Whenever you snap a photograph on a smartphone or modern digital camera, the device silently writes a hidden header block called EXIF (Exchangeable Image File Format) directly inside the image file. While camera enthusiasts appreciate seeing shutter speed, aperture, and ISO numbers, default smartphone settings also embed far more sensitive details: exact GPS latitude and longitude accurate to within a few meters, the date and exact second the photo was taken, the phone make and model, and occasionally the editing software version.</p>
+        <p>If you upload that untouched photo to an online classifieds listing (to sell a bicycle or furniture from your living room), attach it to a forum thread, email it to a stranger, or share a picture of your children on a community website that does not scrub headers, anyone who downloads the file can read those coordinates and pinpoint your home, school, or workplace on a map in seconds. Even worse, using a cloud-based EXIF stripper defeats the purpose: you end up sending your private GPS coordinates to an unknown third-party server just to delete them.</p>
+        <p>Cropodile eliminates that contradiction completely. Our lightweight pure-JavaScript EXIF parser inspects JPEG APP1 headers locally inside your browser tab, shows you exactly what was hidden inside each photo, and strips every trace by redrawing the raw pixels onto a fresh HTML5 Canvas before encoding a clean export.</p>
+
+        <h2>How to Inspect and Strip EXIF Data in Seconds</h2>
+        <ol>
+          <li><strong>Load single or multiple photos:</strong> Drop one image or an entire folder of photos into the tool above, or browse from your phone or computer.</li>
+          <li><strong>Review detected metadata:</strong> Cropodile immediately lists any embedded GPS coordinates (highlighted as a privacy risk), camera make and model, software name, capture timestamp, and exposure values.</li>
+          <li><strong>Pick an output format:</strong> Leave <em>Keep Original Format</em> selected, or convert cleanly to JPG, lossless PNG, or WebP.</li>
+          <li><strong>Click Strip All EXIF &amp; GPS Data:</strong> Each image is redrawn upright onto a clean canvas, re-encoded without metadata headers, and automatically re-scanned to verify zero EXIF or GPS tags remain.</li>
+          <li><strong>Download clean copies:</strong> Save individual verified files or click <em>Download ZIP</em> to grab the entire cleaned batch at once.</li>
+        </ol>
+
+        <h2>Key Privacy &amp; Technical Features</h2>
+        <ul>
+          <li><strong>100% Client-Side Parsing &amp; Scrubbing:</strong> Built with native DataView binary parsing and HTML5 Canvas—zero network requests, zero server logs, and zero temporary cloud copies.</li>
+          <li><strong>Before-and-After Verification:</strong> Instead of asking you to trust a black box, Cropodile runs its EXIF scanner on the freshly exported Blob and displays an explicit confirmation that zero EXIF and zero GPS fields remain.</li>
+          <li><strong>Preserves Visual Orientation:</strong> Simply deleting raw binary EXIF bytes can cause portrait smartphone photos to flip sideways because the Orientation tag disappears. Cropodile applies the orientation transform to the pixels first so clean photos always stay right-side up.</li>
+          <li><strong>Bulk Cleaning with ZIP Packaging:</strong> Prepare entire batches of marketplace product photos, journalist field images, or real-estate shots in seconds and save them in one tidy ZIP file.</li>
+        </ul>
+
+        <h2>Practical Privacy Tips Before Sharing Photos Online</h2>
+        <ul>
+          <li><strong>Turn off camera geotagging for everyday snapshots:</strong> On iOS and Android, you can disable Location access for the Camera app or toggle off "Include Location" inside your share sheet when posting publicly.</li>
+          <li><strong>Always scrub classifieds and forum uploads:</strong> While major social networks like Instagram usually strip EXIF automatically, many niche forums, email clients, cloud sharing links, and classifieds portals preserve original JPEG files intact.</li>
+          <li><strong>Check both visible and hidden clues:</strong> Stripping GPS removes hidden coordinates, but also glance at the background for house numbers, license plates, or mail envelopes before sharing publicly. Learn more in our deep-dive article: <a href="/blog/what-is-exif-data-and-why-remove-it.html">What Is EXIF Data and Why You Should Remove It</a>.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="exif-faq-1">
+              <span>Does Cropodile read GPS coordinates from PNG and WebP files too?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="exif-faq-1" hidden>
+              <p>Our binary inspector specifically parses JPEG APP1 EXIF/GPS blocks, which is where camera phones store location data. However, redrawing PNG and WebP files onto a fresh Canvas still strips embedded PNG text chunks (tEXt/iTXt), color profiles, and metadata cleanly.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="exif-faq-2">
+              <span>Will my original file on my phone or computer be overwritten?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="exif-faq-2" hidden>
+              <p>No. Web browsers cannot modify files already saved on your disk. Cropodile downloads a new copy ending in <code>-clean</code> so your original camera archive stays intact with its dates and camera notes.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="exif-faq-3">
+              <span>Does removing EXIF reduce file size as well?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="exif-faq-3" hidden>
+              <p>Often yes. Camera headers frequently embed hidden thumbnail previews and maker notes totaling 20–100 KB, which disappear once scrubbed.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="exif-faq-4">
+              <span>Why did my photo show "No EXIF block found"?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="exif-faq-4" hidden>
+              <p>Images previously downloaded from messaging apps (like WhatsApp or Instagram) or saved as screenshots typically have no JPEG EXIF block. You can still run the stripper to guarantee a freshly encoded file.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="exif-faq-5">
+              <span>Can I verify the cleaned file in another tool?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="exif-faq-5" hidden>
+              <p>Absolutely. Drop the downloaded <code>-clean</code> file right back into Cropodile—or check Get Info / File Properties on macOS or Windows—and you will see zero camera, date, or GPS metadata.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Related Tools &amp; Reading</h2>
+        <div class="size-links" style="margin-top:1rem;">
+          <a class="size-link" href="/tools/compress-image-to-kb.html"><span class="size-link__name">Compress Image to KB</span><span class="size-link__dim">Single &amp; Bulk</span></a>
+          <a class="size-link" href="/tools/image-cropper.html"><span class="size-link__name">Image Cropper</span><span class="size-link__dim">33 Presets</span></a>
+          <a class="size-link" href="/blog/what-is-exif-data-and-why-remove-it.html"><span class="size-link__name">EXIF Privacy Guide</span><span class="size-link__dim">Article</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript><div class="container" style="padding:1.5rem;"><p>&copy; Cropodile. Your images never leave your device.</p></div></noscript>
+  </footer>
+  <script src="/assets/js/layout.js" defer></script>
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/exif.js" defer></script>
+</body>
+</html>

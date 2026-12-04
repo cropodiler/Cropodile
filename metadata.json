@@ -1,0 +1,8 @@
+{
+  "name": "Cropodile",
+  "description": "Free, privacy-first in-browser image tools to crop, resize, compress to KB, strip EXIF metadata, and generate favicons without uploading files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

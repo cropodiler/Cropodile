@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Favicon &amp; App Icon Generator (.ico + PNG) — Cropodile</title>
+  <meta name="description" content="Generate 16, 32, 48, 180, 192, and 512 px PNG favicons, a real multi-size favicon.ico, site.webmanifest, and HTML head tags in one ZIP—100% locally.">
+  <link rel="canonical" href="https://cropodile.com/tools/favicon-generator.html">
+  <meta name="theme-color" content="#0E6B4E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/tools/favicon-generator.html">
+  <meta property="og:title" content="Free Favicon &amp; App Icon Generator (.ico + PNG) — Cropodile">
+  <meta property="og:description" content="Build complete favicon packs including real multi-size .ico binaries, Apple Touch icons, and PWA manifests directly in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Favicon &amp; App Icon Generator — Cropodile">
+  <meta name="twitter:description" content="Create multi-size .ico, PNG app icons, and site.webmanifest privately in-browser.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <!-- Google AdSense Script Spot
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cropodile Favicon & App Icon Generator",
+        "url": "https://cropodile.com/tools/favicon-generator.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Square crop framing with drag, zoom, and corner rounding",
+          "Generates 16, 32, 48, 180 (Apple Touch), 192, and 512 px PNG icons",
+          "Builds real multi-resolution favicon.ico (16+32+48 px PNG entries)",
+          "Outputs site.webmanifest and copy-ready HTML <head> snippet",
+          "Downloads complete icon pack as a single ZIP archive"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cropodile.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://cropodile.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Favicon Generator", "item": "https://cropodile.com/tools/favicon-generator.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the generated favicon.ico a real multi-size ICO file or a renamed PNG?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is a genuine binary ICO container following the ICONDIR specification with three embedded PNG layers (16x16, 32x32, and 48x48 px) built directly in JavaScript." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which icon sizes are included in the ZIP download?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The ZIP includes favicon.ico (16/32/48), favicon-16x16.png, favicon-32x32.png, favicon-48x48.png, apple-touch-icon.png (180x180), android-chrome-192x192.png, android-chrome-512x512.png, site.webmanifest, and head-snippet.html." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I upload the favicon files on my website?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Extract the ZIP contents directly into your site's root public directory (for example /public or public_html) and paste the generated HTML snippet inside your <head> tag." }
+          },
+          {
+            "@type": "Question",
+            "name": "What source image resolution produces the sharpest favicons?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Start with a square PNG or SVG-exported logo that is at least 512x512 px with bold simple shapes so it remains recognizable at 16x16 px." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you store my company logo on any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Unreleased brand marks and logos stay strictly inside your browser tab." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav"><a href="/">Cropodile</a><a href="/tools/">Tools</a><a href="/sizes/">Sizes</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></noscript>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li aria-current="page">Favicon Generator</li>
+        </ol>
+      </nav>
+
+      <section class="page-hero">
+        <h1>Favicon &amp; App Icon Pack Generator</h1>
+        <p class="page-hero__intro">Drop your logo to crop a crisp square icon and build every modern favicon format—16 to 512 px PNGs, a genuine multi-size <code>favicon.ico</code>, <code>site.webmanifest</code>, and copy-ready HTML tags—packaged into one ZIP.</p>
+      </section>
+
+      <section class="tool-shell" id="favicon-tool-root" aria-label="Favicon Generator Workspace">
+        <div class="alert alert--error" id="fav-error" role="alert" hidden></div>
+
+        <div class="dropzone" id="fav-dropzone" tabindex="0" role="button" aria-label="Upload a logo or image to generate favicons">
+          <div class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          </div>
+          <p class="dropzone__title">Drop your logo or icon here, browse files, or paste from clipboard</p>
+          <p class="dropzone__hint">Best with a 512×512 px or larger PNG, JPG, or WebP. Generated 100% locally.</p>
+          <label class="btn btn--primary" for="fav-file-input">Choose Logo Image</label>
+          <input id="fav-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/*" class="sr-only">
+        </div>
+
+        <div id="fav-workspace" hidden>
+          <div class="workspace-grid">
+            <div>
+              <div class="stage-box stage-box--checker">
+                <canvas id="fav-crop-canvas" width="280" height="280" class="cropper-canvas" data-testid="favicon-canvas" aria-label="Square icon preview canvas. Drag to position your logo."></canvas>
+                <p style="margin:0.75rem 0 0;font-size:0.84rem;color:var(--text-muted);">Drag to re-center your logo inside the square icon frame.</p>
+              </div>
+              <div class="metrics-strip" style="margin-top:0.9rem;">
+                <div>
+                  <span class="metric__label">Source Image</span>
+                  <span class="metric__value" id="fav-orig-meta">—</span>
+                </div>
+                <div>
+                  <span class="metric__label">Pack Contents</span>
+                  <span class="metric__value">9 Files (.ico + PNGs + Manifest)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-panel">
+              <div class="field-group">
+                <label class="field-label" for="fav-app-name">Site / App Name (for manifest)</label>
+                <input class="field-input" type="text" id="fav-app-name" value="My Website">
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="fav-zoom">
+                    <span>Zoom</span>
+                    <span class="tabular-nums" id="fav-zoom-val">100%</span>
+                  </label>
+                  <input class="field-range" type="range" id="fav-zoom" min="70" max="250" value="100" step="2">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="fav-radius">
+                    <span>Corner Rounding</span>
+                    <span class="tabular-nums" id="fav-radius-val">0%</span>
+                  </label>
+                  <input class="field-range" type="range" id="fav-radius" min="0" max="50" value="0">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="fav-theme-color">Theme Color</label>
+                  <input class="field-input" type="color" id="fav-theme-color" value="#0E6B4E" style="padding:0.2rem;height:42px;">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="fav-bg-color">Background Color</label>
+                  <input class="field-input" type="color" id="fav-bg-color" value="#FFFFFF" style="padding:0.2rem;height:42px;">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fav-transparent-bg">
+                  <span>Keep Transparent Background</span>
+                  <input type="checkbox" id="fav-transparent-bg" checked>
+                </label>
+              </div>
+
+              <div class="toolbar-inline">
+                <button type="button" class="btn btn--primary" id="fav-generate-btn" style="flex:1;">Generate Favicon Pack</button>
+                <button type="button" class="btn btn--secondary" id="fav-zip-btn" disabled>Download ZIP</button>
+              </div>
+              <div class="toolbar-inline">
+                <button type="button" class="btn btn--ghost btn--sm" id="fav-ico-btn" disabled>Download favicon.ico Only</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="fav-reset-btn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="fav-results" hidden style="margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--border-hairline);">
+            <h3>Generated Icon Sizes</h3>
+            <div class="favicon-grid" id="fav-preview-grid"></div>
+
+            <div style="margin-top:1.75rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:0.5rem;">
+                <h3 style="margin:0;">HTML &lt;head&gt; Snippet</h3>
+                <button type="button" class="btn btn--secondary btn--sm" id="fav-copy-head">Copy HTML</button>
+              </div>
+              <div class="code-block"><pre id="fav-head-code"></pre></div>
+            </div>
+
+            <div style="margin-top:1.5rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:0.5rem;">
+                <h3 style="margin:0;">site.webmanifest</h3>
+                <button type="button" class="btn btn--secondary btn--sm" id="fav-copy-manifest">Copy Manifest</button>
+              </div>
+              <div class="code-block"><pre id="fav-manifest-code"></pre></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot ad-slot--incontent" aria-hidden="true"><!-- Google AdSense In-Content Slot --></div>
+
+      <article class="prose section" style="padding-top:1.5rem;">
+        <h2>How to Generate and Install Your Complete Favicon Pack</h2>
+        <ol>
+          <li><strong>Drop your logo:</strong> Upload a square or rectangular PNG, JPG, or WebP logo (512×512 px or larger works best).</li>
+          <li><strong>Frame the square icon:</strong> Drag inside the preview box to center your mark, adjust the Zoom slider to add breathing room or crop tighter, and optionally round corners or apply a solid background color.</li>
+          <li><strong>Customize manifest details:</strong> Enter your website or web app name and choose your brand's <code>theme_color</code> and <code>background_color</code>.</li>
+          <li><strong>Click Generate Favicon Pack:</strong> Preview every size side-by-side—from a tiny 16×16 browser tab icon up to the 512×512 PWA splash icon—plus your multi-resolution <code>favicon.ico</code>.</li>
+          <li><strong>Download ZIP &amp; paste HTML:</strong> Click <em>Download ZIP</em>, unpack the files into your site's root directory (such as <code>/public/</code> or <code>public_html/</code>), and copy the generated <code>&lt;head&gt;</code> tags into your HTML template.</li>
+        </ol>
+
+        <h2>Why Websites Need Multiple Favicon Formats in 2026</h2>
+        <p>Years ago, dropping a single 16×16 <code>favicon.ico</code> file into a web root was enough. Today, your site icon shows up across desktop browser tabs, high-DPI Retina bookmarks bars, Google Search result snippets, iOS Safari Home Screen shortcuts, Android Chrome launchers, and Windows taskbar pins. Each environment asks for specific pixel dimensions and file types:</p>
+        <ul>
+          <li><strong>Multi-Size <code>favicon.ico</code> (16×16, 32×32, 48×48):</strong> Legacy browsers, RSS readers, and search crawlers automatically request <code>/favicon.ico</code> at the root URL. Unlike cheap online tools that merely rename a single PNG to <code>.ico</code>, Cropodile constructs a valid binary ICONDIR container embedding three separate PNG-compressed icon frames (16, 32, and 48 px) directly in JavaScript.</li>
+          <li><strong><code>favicon-16x16.png</code>, <code>favicon-32x32.png</code>, &amp; <code>favicon-48x48.png</code>:</strong> Crisp alpha-blended PNGs used by modern desktop tabs, bookmark folders, and Google Search mobile result badges (Google explicitly recommends multiples of 48 px).</li>
+          <li><strong><code>apple-touch-icon.png</code> (180×180):</strong> Read by iOS Safari and iPadOS when a visitor taps "Add to Home Screen." iOS automatically clips square corners into a smooth squircle, so exporting an opaque background or subtle padding looks great on Apple devices.</li>
+          <li><strong><code>android-chrome-192x192.png</code> &amp; <code>android-chrome-512x512.png</code> + <code>site.webmanifest</code>:</strong> Referenced by Chromium browsers on Android and desktop Progressive Web Apps (PWAs) for app icons, install dialogs, and splash screens.</li>
+        </ul>
+
+        <h2>Design Tips for Crisp Icons at 16×16 Pixels</h2>
+        <ul>
+          <li><strong>Use a symbol instead of full wordmarks:</strong> Full company names turn into unreadable horizontal smudges at 16×16 pixels. Use your monogram, mascot, or emblem so users recognize your tab even when 30 tabs are open.</li>
+          <li><strong>Check visibility on both light and dark browser tabs:</strong> A pure black logo disappears on dark browser chrome, while a pure white logo vanishes on light tabs. Placing your mark inside a solid colored rounded square (like Cropodile's own emerald icon) guarantees contrast everywhere.</li>
+          <li><strong>Keep 8–12% padding around edges:</strong> Setting the Zoom slider slightly under 100% (for example 88%) gives icons clean optical breathing room inside iOS and Android launcher masks.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="fav-faq-1">
+              <span>Does favicon.ico contain multiple sizes inside one file?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="fav-faq-1" hidden>
+              <p>Yes. Cropodile writes a real ICO binary containing 16×16, 32×32, and 48×48 PNG-encoded icon frames so every operating system picks the sharpest resolution automatically.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="fav-faq-2">
+              <span>Why isn't my new favicon showing up immediately after upload?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="fav-faq-2" hidden>
+              <p>Browsers cache favicons aggressively. Perform a hard reload (Ctrl+Shift+R or Cmd+Shift+R), test in an incognito window, or append a version query like <code>?v=2</code> to your link tags.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="fav-faq-3">
+              <span>Should apple-touch-icon.png have a solid background?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="fav-faq-3" hidden>
+              <p>If your icon is mostly dark strokes on a transparent canvas, iOS fills transparent pixels with black on the Home Screen. Unchecking <em>Keep Transparent Background</em> and picking a clean brand or white fill prevents black boxes on iPhones.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="fav-faq-4">
+              <span>Can I use this pack with Next.js, WordPress, Netlify, or static HTML?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="fav-faq-4" hidden>
+              <p>Yes. Every file uses standard paths and specifications compatible with static hosts, Cloudflare Pages, GitHub Pages, WordPress, Shopify, and modern JavaScript frameworks.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="fav-faq-5">
+              <span>Is my unreleased startup logo uploaded anywhere?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="fav-faq-5" hidden>
+              <p>Never. All PNG resizing, binary ICO packing, and ZIP assembly execute strictly inside your own web browser.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Related Tools</h2>
+        <div class="size-links" style="margin-top:1rem;">
+          <a class="size-link" href="/tools/circle-avatar-maker.html"><span class="size-link__name">Circle Avatar Maker</span><span class="size-link__dim">PNG</span></a>
+          <a class="size-link" href="/tools/image-cropper.html"><span class="size-link__name">Image Cropper</span><span class="size-link__dim">33 Presets</span></a>
+          <a class="size-link" href="/tools/compress-image-to-kb.html"><span class="size-link__name">Compress Image to KB</span><span class="size-link__dim">Exact KB</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript><div class="container" style="padding:1.5rem;"><p>&copy; Cropodile. Your images never leave your device.</p></div></noscript>
+  </footer>
+  <script src="/assets/js/layout.js" defer></script>
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/favicon.js" defer></script>
+</body>
+</html>

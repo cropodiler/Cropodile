@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress Image to 20 KB, 50 KB, 100 KB — Cropodile</title>
+  <meta name="description" content="Compress JPG, PNG, and WebP images to exact file sizes like 20 KB, 50 KB, 100 KB, or 200 KB. Single &amp; bulk ZIP export, 100% private in-browser.">
+  <link rel="canonical" href="https://cropodile.com/tools/compress-image-to-kb.html">
+  <meta name="theme-color" content="#0E6B4E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cropodile">
+  <meta property="og:url" content="https://cropodile.com/tools/compress-image-to-kb.html">
+  <meta property="og:title" content="Compress Image to 20 KB, 50 KB, 100 KB — Cropodile">
+  <meta property="og:description" content="Hit exact KB upload limits automatically using binary-search quality optimization and bulk ZIP export right in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compress Image to Exact KB — Cropodile">
+  <meta name="twitter:description" content="Single and bulk exact-KB image compressor with zero uploads.">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('cropodile_theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <!-- Google AdSense Script Spot
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cropodile Compress Image to Target KB",
+        "url": "https://cropodile.com/tools/compress-image-to-kb.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Binary-search quality optimization to hit exact KB or MB targets",
+          "Quick target buttons for 20 KB, 50 KB, 100 KB, and 200 KB",
+          "Automatic progressive downscaling when quality floor is reached",
+          "Optional width/height resize with aspect-ratio lock",
+          "Bulk batch processing with client-side ZIP download"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cropodile.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://cropodile.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Compress Image to KB", "item": "https://cropodile.com/tools/compress-image-to-kb.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Cropodile compress an image to an exact kilobyte size?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cropodile runs an 8-step binary search across canvas.toBlob quality settings to find the highest quality that stays below your KB limit, then gently scales pixel dimensions only if needed." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress multiple photos at once and download a ZIP?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop or select multiple files, click Compress Images, and click Download All as ZIP to bundle every compressed image right inside your browser." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does compressing a PNG to 50 KB export as JPG or WebP?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Lossless PNG files cannot adjust compression quality smoothly for photographic content, so exporting as JPG or WebP enables exact target-size control while preserving sharp detail." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will compressing an image remove hidden EXIF location metadata?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Redrawing the image through the HTML5 Canvas naturally strips EXIF headers and GPS coordinates, saving additional kilobytes as well." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to compress exam photos, signatures, and ID scans here?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your files are never uploaded to any server; all binary search compression and ZIP archiving happen locally on your own device." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <noscript><nav class="noscript-nav"><a href="/">Cropodile</a><a href="/tools/">Tools</a><a href="/sizes/">Sizes</a><a href="/blog/">Blog</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav></noscript>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li aria-current="page">Compress Image to KB</li>
+        </ol>
+      </nav>
+
+      <section class="page-hero">
+        <h1>Compress Image to Target KB (Single &amp; Bulk)</h1>
+        <p class="page-hero__intro">Shrink photos accurately to 20 KB, 50 KB, 100 KB, 200 KB, or any custom KB/MB limit without guessing quality sliders. Batch-process multiple files and export a ZIP archive 100% locally.</p>
+      </section>
+
+      <section class="tool-shell" id="compressor-tool-root" aria-label="Image Compressor Workspace">
+        <div class="alert alert--error" id="comp-error" role="alert" hidden></div>
+
+        <div class="dropzone" id="comp-dropzone" tabindex="0" role="button" aria-label="Upload one or more images to compress">
+          <div class="dropzone__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+          </div>
+          <p class="dropzone__title">Drop single or multiple images here, browse files, or paste from clipboard</p>
+          <p class="dropzone__hint">Supports JPG, PNG, and WebP. Add multiple files for bulk compression and instant ZIP download.</p>
+          <label class="btn btn--primary" for="comp-file-input">Choose Image(s)</label>
+          <input id="comp-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple class="sr-only">
+        </div>
+
+        <div id="comp-controls" hidden style="margin-top:1.5rem;">
+          <div class="controls-panel">
+            <div class="field-group">
+              <span class="field-label">Quick Target Presets</span>
+              <div class="segmented" id="comp-quick-sizes">
+                <button type="button" class="seg-btn" data-kb="20">20 KB</button>
+                <button type="button" class="seg-btn is-active" data-kb="50">50 KB</button>
+                <button type="button" class="seg-btn" data-kb="100">100 KB</button>
+                <button type="button" class="seg-btn" data-kb="200">200 KB</button>
+                <button type="button" class="seg-btn" data-kb="500">500 KB</button>
+              </div>
+            </div>
+
+            <div class="field-row field-row--3">
+              <div class="field-group">
+                <label class="field-label" for="comp-target-val">Target File Size</label>
+                <input class="field-input tabular-nums" type="number" id="comp-target-val" min="5" value="50">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="comp-target-unit">Unit</label>
+                <select class="field-select" id="comp-target-unit">
+                  <option value="KB" selected>KB</option>
+                  <option value="MB">MB</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="comp-format">Output Format</label>
+                <select class="field-select" id="comp-format">
+                  <option value="image/jpeg" selected>JPG (.jpg)</option>
+                  <option value="image/webp">WebP (.webp)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row field-row--3">
+              <div class="field-group">
+                <label class="field-label" for="comp-max-width">Resize Width (px, optional)</label>
+                <input class="field-input tabular-nums" type="number" id="comp-max-width" min="32" placeholder="Keep original">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="comp-max-height">Resize Height (px, optional)</label>
+                <input class="field-input tabular-nums" type="number" id="comp-max-height" min="32" placeholder="Keep original">
+              </div>
+              <div class="field-group" style="justify-content:center;">
+                <label class="field-label" for="comp-lock-aspect" style="margin-top:1.35rem;">
+                  <span>Lock Aspect Ratio</span>
+                  <input type="checkbox" id="comp-lock-aspect" checked>
+                </label>
+              </div>
+            </div>
+
+            <div class="toolbar-inline">
+              <button type="button" class="btn btn--primary" id="comp-run-btn">Compress Images</button>
+              <button type="button" class="btn btn--secondary" id="comp-zip-btn" disabled>Download ZIP</button>
+              <button type="button" class="btn btn--ghost" id="comp-reset-btn">Reset Queue</button>
+            </div>
+          </div>
+
+          <div class="alert alert--success" id="comp-summary" role="status" hidden style="margin-top:1.25rem;"></div>
+          <div class="file-queue" id="comp-queue" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="ad-slot ad-slot--incontent" aria-hidden="true"><!-- Google AdSense In-Content Slot --></div>
+
+      <article class="prose section" style="padding-top:1.5rem;">
+        <h2>How to Compress Photos to an Exact Kilobyte Limit</h2>
+        <ol>
+          <li><strong>Add one or multiple images:</strong> Drop photos straight into the upload box, select a batch from your folder, or paste an image from your clipboard.</li>
+          <li><strong>Set your target file size:</strong> Tap a quick chip—20 KB, 50 KB, 100 KB, 200 KB, or 500 KB—or enter any custom KB or MB value.</li>
+          <li><strong>Choose format and optional dimensions:</strong> Keep JPG for maximum compatibility with government, visa, and university portals, or pick WebP for ultra-efficient web publishing. Optionally enter a max width or height if you want uniform image dimensions.</li>
+          <li><strong>Click Compress Images:</strong> Watch each file show its before-and-after size, percentage reduction, final pixel dimensions, and exact encoder quality used.</li>
+          <li><strong>Download individually or as a ZIP:</strong> Save individual files or click <em>Download All as ZIP</em> to bundle an entire batch instantaneously.</li>
+        </ol>
+
+        <h2>How Our Binary-Search Compression Algorithm Preserves Quality</h2>
+        <p>Standard online compressors ask you to drag an arbitrary "low / medium / high" slider and hope the downloaded file happens to fall under a strict portal limit. If your passport headshot lands at 53 KB when the application form demands 50 KB maximum, you are forced to repeat the upload loop over and over—often over-compressing all the way down to 22 KB and ruining facial sharpness.</p>
+        <p>Cropodile eliminates guesswork by combining two smart stages directly inside your browser:</p>
+        <ul>
+          <li><strong>Stage 1 — Precision Quality Binary Search:</strong> Starting at your original (or user-requested) resolution, Cropodile tests up to eight quality levels between 96% and 25% using <code>canvas.toBlob()</code>. Within a fraction of a second, binary search converges on the single highest quality value that stays cleanly below your byte budget—giving you a crisp 48.5 KB file rather than a blurry 18 KB file when your limit is 50 KB.</li>
+          <li><strong>Stage 2 — Progressive Dimension Downscaling:</strong> A 4000×3000 px smartphone photograph simply has too many pixels to fit into 20 KB without severe blocking artifacts if kept at full resolution. When our quality floor (25%) is still larger than your requested KB target, Cropodile smoothly steps pixel dimensions down with high-quality bicubic smoothing and re-runs the binary search. The result is a clean, readable photo that passes automated portal validators without ugly JPEG mosquito noise.</li>
+          <li><strong>Zero-Dependency Client-Side ZIP Archiving:</strong> For e-commerce catalogs, real-estate listings, or blog image folders, Cropodile packs your compressed files into a standards-compliant ZIP archive using pure JavaScript Typed Arrays and IEEE CRC32 checksums—no remote zipping server required.</li>
+        </ul>
+
+        <h2>Practical Tips for Hitting Tough Upload Limits (20 KB – 200 KB)</h2>
+        <ul>
+          <li><strong>Crop tightly before compressing:</strong> Every unused background pixel consumes kilobytes. If you are preparing an exam headshot or signature scan, run it through our <a href="/tools/image-cropper.html">Image Cropper</a> first so your 20 KB or 50 KB budget focuses entirely on the subject.</li>
+          <li><strong>Match dimensions to real display needs:</strong> For a 20 KB signature or 50 KB passport upload, setting a resize width around 400–600 px ensures high visual quality (80%+) instead of forcing extreme compression on a huge 4K frame.</li>
+          <li><strong>Use WebP for websites and blogs:</strong> Modern Chrome, Safari, Firefox, and Edge all support WebP, which routinely delivers 25–35% smaller files than JPG at identical visual sharpness—helping pages pass Core Web Vitals Largest Contentful Paint benchmarks.</li>
+          <li><strong>Read our deep-dive guide:</strong> Want step-by-step recommendations for SSC, UPSC, passport, and scholarship forms? Read <a href="/blog/reduce-image-size-to-50kb.html">How to Reduce Image Size to 50 KB Without Losing Quality</a>.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="comp-faq-1">
+              <span>How accurate is the target KB size?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="comp-faq-1" hidden>
+              <p>Because binary search evaluates actual encoded Blob byte lengths, outputs consistently land just beneath your target (typically 90–99% of your requested KB) while maximizing image clarity.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="comp-faq-2">
+              <span>Can I compress 20 or 30 images at once?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="comp-faq-2" hidden>
+              <p>Yes. Files are processed sequentially in browser memory so your device stays smooth, with individual progress bars and a single ZIP download button once finished.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="comp-faq-3">
+              <span>What happens if my image is already smaller than the target KB?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="comp-faq-3" hidden>
+              <p>If an image already fits below your target at 96% quality, Cropodile stops immediately at high quality without degrading or shrinking dimensions unnecessarily.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="comp-faq-4">
+              <span>Why is JPG selected by default instead of PNG?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="comp-faq-4" hidden>
+              <p>PNG is lossless and ignores encoder quality parameters, making it impossible to dial a detailed photograph down to 50 KB without shrinking it to a tiny icon. JPG and WebP allow smooth quality optimization.</p>
+            </div>
+          </div>
+          <div class="faq__item">
+            <button type="button" class="faq__question" aria-expanded="false" aria-controls="comp-faq-5">
+              <span>Are compressed images stored anywhere online?</span>
+              <svg class="faq__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+            </button>
+            <div class="faq__answer" id="comp-faq-5" hidden>
+              <p>Never. Everything executes locally inside your browser tab. Refreshing or closing the page clears all temporary image memory automatically.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Related Tools &amp; Guides</h2>
+        <div class="size-links" style="margin-top:1rem;">
+          <a class="size-link" href="/tools/image-cropper.html"><span class="size-link__name">Image Cropper</span><span class="size-link__dim">33 Presets</span></a>
+          <a class="size-link" href="/tools/exif-remover.html"><span class="size-link__name">EXIF Metadata Remover</span><span class="size-link__dim">Privacy</span></a>
+          <a class="size-link" href="/sizes/crop-photo-to-indian-passport-size.html"><span class="size-link__name">Indian Passport Size</span><span class="size-link__dim">35×45 mm</span></a>
+          <a class="size-link" href="/blog/reduce-image-size-to-50kb.html"><span class="size-link__name">Guide: Reduce to 50 KB</span><span class="size-link__dim">Article</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <noscript><div class="container" style="padding:1.5rem;"><p>&copy; Cropodile. Your images never leave your device.</p></div></noscript>
+  </footer>
+  <script src="/assets/js/layout.js" defer></script>
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/compressor.js" defer></script>
+</body>
+</html>
